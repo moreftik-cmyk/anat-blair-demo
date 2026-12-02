@@ -31,7 +31,7 @@ async function main() {
   assert(html.includes('@media(max-width:560px)'), 'mobile onboarding rules are present');
   assert.deepStrictEqual(
     Array.from(window.CORE.THERAPIST_FIELDS),
-    ['אורתופדי', 'נוירולוגי', 'וסטיבולרי', 'רצפת אגן', 'נשימתי', 'אחר']
+    ['אורתופדי', 'נוירולוגי', 'וסטיבולרי', 'רצפת אגן', 'אחר']
   );
   const imported = window.CORE.phys('P9');
   assert.strictEqual(imported.status, 'invited');
