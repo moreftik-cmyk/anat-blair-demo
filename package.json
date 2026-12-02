@@ -1,0 +1,24 @@
+{
+  "name": "repo",
+  "version": "1.0.0",
+  "description": "Demo only. All data is fake.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node smoke-test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moreftik-cmyk/anat-blair-demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/moreftik-cmyk/anat-blair-demo/issues"
+  },
+  "homepage": "https://github.com/moreftik-cmyk/anat-blair-demo#readme",
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}
