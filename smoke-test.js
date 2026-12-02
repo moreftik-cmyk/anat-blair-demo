@@ -40,6 +40,9 @@ async function main() {
   assert(window.document.body.textContent.includes('קליטת טבלת האב'));
   window.openImportedOnboarding();
   assert(window.document.body.textContent.includes('הלקוחות המשויכים כרגע'));
+  const commissionColumns = window.document.querySelectorAll('.client-commission-column input');
+  assert.strictEqual(commissionColumns.length, 2, 'each assigned client should show the therapist commission');
+  assert(Array.from(commissionColumns).every(input => input.value === '20%'));
   assert(window.document.body.textContent.includes('רצפת אגן'));
   assert(window.document.body.textContent.includes('עמלה שהוכנה מטבלת האב'));
   ['dash', 'leads', 'physio', 'cal', 'money', 'patient', 'team', 'prices'].forEach(tab => {
