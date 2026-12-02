@@ -8,7 +8,7 @@ async function main() {
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', error => errors.push(error));
   const dom = new JSDOM(html, {
-    url: 'https://moreftik-cmyk.github.io/anat-blair-demo/?reset=1',
+    url: 'https://moreftik-cmyk.github.io/anat-blair-demo/?onboarding=1&reset=1',
     runScripts: 'dangerously',
     pretendToBeVisual: true,
     virtualConsole,
@@ -23,6 +23,10 @@ async function main() {
   await new Promise(resolve => setTimeout(resolve, 150));
   const { window } = dom;
   assert(window.CORE, 'CORE is exposed');
+  assert.strictEqual(window.tab, 'team', 'direct onboarding link opens the therapists tab');
+  assert.strictEqual(window.selTeam, 'P9', 'direct onboarding link selects the prepared therapist');
+  assert.strictEqual(window.invitePreviewId, 'P9', 'direct onboarding link opens the first-login flow');
+  assert(window.document.body.textContent.includes('מאיה ישראלי'), 'prepared therapist is visible');
   assert(html.includes('name="viewport"'), 'responsive viewport is present');
   assert(html.includes('@media(max-width:560px)'), 'mobile onboarding rules are present');
   assert.deepStrictEqual(
